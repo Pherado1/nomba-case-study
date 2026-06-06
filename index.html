@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomba Coverage Case Study — Feranmi Akinleye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F7F4EE;
+    --white:#FFFFFF;
+    --ink:#16141F;
+    --ink-mid:#3D3B4A;
+    --ink-muted:#7A7889;
+    --green:#0A5C35;
+    --green-dark:#073D24;
+    --green-soft:#EAF4EE;
+    --green-mid:#B5DABC;
+    --amber:#9B6207;
+    --amber-soft:#FEF4DC;
+    --amber-mid:#F0C060;
+    --border:#E0DCD2;
+    --border-strong:#C8C3B8;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Outfit',sans-serif;
+    --r:8px;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%}
+
+  /* ─── Layout ─── */
+  .container{max-width:780px;margin:0 auto;padding:0 1.5rem}
+  .section{padding:4rem 0 0}
+  .section-last{padding:4rem 0 5rem}
+
+  /* ─── Typography ─── */
+  .display{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-0.02em;color:var(--ink)}
+  .display-xl{font-size:clamp(2.2rem,5vw,3.2rem)}
+  .display-lg{font-size:clamp(1.5rem,3vw,2rem);font-weight:300}
+  .display-sm{font-family:var(--serif);font-size:1.15rem;font-weight:400;font-style:italic;color:var(--ink-mid)}
+  h2.section-heading{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--ink);margin-bottom:1.25rem;line-height:1.3}
+  h3.sub-heading{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:0.6rem}
+  p{color:var(--ink-mid);margin-bottom:1rem}
+  p:last-child{margin-bottom:0}
+  .label{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted)}
+
+  /* ─── Divider ─── */
+  hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .rule-green{border-color:var(--green);opacity:0.25}
+
+  /* ─── Hero ─── */
+  .hero{padding:4.5rem 0 3rem;border-bottom:1px solid var(--border)}
+  .hero-eyebrow{display:inline-block;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);background:var(--green-soft);padding:0.35rem 0.8rem;border-radius:100px;margin-bottom:1.5rem}
+  .hero-title{margin-bottom:0.6rem}
+  .hero-sub{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:300;font-style:italic;color:var(--ink-mid);margin-bottom:2rem;line-height:1.4}
+  .byline{display:flex;align-items:center;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+  .byline-avatar{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:600;color:#fff;flex-shrink:0}
+  .byline-name{font-weight:600;font-size:0.95rem;color:var(--ink)}
+  .byline-role{font-size:0.82rem;color:var(--ink-muted)}
+
+  /* ─── Metrics Row ─── */
+  .metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:2rem 0}
+  .metric-cell{background:var(--white);padding:1.25rem 1rem;text-align:center}
+  .metric-num{font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--green);line-height:1;display:block;margin-bottom:0.3rem}
+  .metric-lbl{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted)}
+  @media(max-width:600px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
+
+  /* ─── Disclaimer ─── */
+  .disclaimer{background:var(--amber-soft);border:1px solid var(--amber-mid);border-radius:var(--r);padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:flex-start;margin:2rem 0}
+  .disclaimer-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.1rem}
+  .disclaimer p{font-size:0.85rem;color:var(--ink-mid);margin:0}
+  .disclaimer strong{color:var(--amber);font-weight:600}
+
+  /* ─── Toggle Block ─── */
+  .conversations-wrapper{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:2rem 0}
+  .conv-toggle-btn{width:100%;background:var(--white);border:none;cursor:pointer;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;transition:background 0.15s}
+  .conv-toggle-btn:hover{background:#F2EEE7}
+  .conv-toggle-btn+.conv-toggle-btn{border-top:1px solid var(--border)}
+  .conv-toggle-btn.active{background:var(--green-soft)}
+  .toggle-label{display:flex;align-items:center;gap:0.75rem}
+  .toggle-tag{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:var(--green-soft);color:var(--green);padding:0.2rem 0.6rem;border-radius:100px;border:1px solid var(--green-mid)}
+  .conv-toggle-btn.active .toggle-tag{background:var(--green);color:#fff;border-color:var(--green)}
+  .toggle-title{font-weight:600;font-size:0.95rem;color:var(--ink)}
+  .toggle-arrow{font-size:0.9rem;color:var(--ink-muted);transition:transform 0.3s ease;display:inline-block}
+  .conv-toggle-btn.active .toggle-arrow{transform:rotate(180deg)}
+  .toggle-content{height:0;overflow:hidden;transition:height 0.35s cubic-bezier(0.4,0,0.2,1);background:var(--bg)}
+  .toggle-inner{padding:0 1.5rem 1.5rem}
+
+  /* ─── Conversation Sub-Sections ─── */
+  .call-block{background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin:1rem 0}
+  .call-header{padding:0.9rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem}
+  .call-header h4{font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--ink)}
+  .call-badge{font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:100px}
+  .badge-sales{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+  .badge-cs{background:var(--green-soft);color:var(--green);border:1px solid var(--green-mid)}
+  .call-body{padding:1.25rem}
+
+  /* ─── Attendees ─── */
+  .attendees{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem}
+  .attendee-pill{font-size:0.75rem;font-weight:500;background:var(--bg);border:1px solid var(--border);border-radius:100px;padding:0.2rem 0.65rem;color:var(--ink-mid)}
+  .attendee-pill.missing{background:#FFF1F2;border-color:#FECDD3;color:#BE123C}
+  .attendees-label{font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem}
+
+  /* ─── Transcript ─── */
+  .transcript{border-top:1px solid var(--border);padding-top:1rem}
+  .exchange{display:grid;grid-template-columns:80px 1fr;gap:0.75rem;margin-bottom:0.9rem;align-items:start}
+  .spk{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding-top:0.2rem;line-height:1.3}
+  .spk-ae{color:var(--green)}
+  .spk-cust{color:var(--ink-muted)}
+  .spk-csm{color:var(--green)}
+  .spk-md{color:#7C3AED}
+  .dialogue{font-size:0.9rem;color:var(--ink-mid);line-height:1.6}
+  .dialogue p{margin-bottom:0.3rem;font-size:0.9rem}
+  .dialogue p:last-child{margin-bottom:0}
+
+  /* ─── AE / CSM Notes ─── */
+  .ae-note{background:var(--amber-soft);border-left:3px solid var(--amber-mid);border-radius:0 6px 6px 0;padding:0.9rem 1.1rem;margin:1rem 0;font-size:0.85rem;font-style:italic;color:var(--ink-mid)}
+  .ae-note strong{font-style:normal;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:0.4rem}
+  .ae-note p{font-size:0.85rem;margin-bottom:0.3rem}
+  .ae-note p:last-child{margin-bottom:0}
+
+  /* ─── Key Moment ─── */
+  .key-moment{background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 6px 6px 0;padding:0.9rem 1.1rem;margin:1rem 0}
+  .key-moment strong{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:0.4rem}
+  .key-moment p{font-size:0.85rem;color:var(--ink-mid);margin-bottom:0.3rem}
+  .key-moment p:last-child{margin-bottom:0}
+
+  /* ─── Customer Snapshot ─── */
+  .stakeholder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+  @media(max-width:640px){.stakeholder-grid{grid-template-columns:1fr}}
+  .stakeholder-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem;border-top:3px solid var(--green)}
+  .stakeholder-name{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:0.2rem}
+  .stakeholder-title{font-size:0.78rem;color:var(--ink-muted);margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border)}
+  .stakeholder-obj-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:0.4rem}
+  .stakeholder-obj{font-size:0.85rem;color:var(--ink-mid);line-height:1.5}
+
+  /* ─── Discovery Block ─── */
+  .insight-list{list-style:none;margin:1rem 0}
+  .insight-list li{display:flex;gap:0.75rem;align-items:flex-start;padding:0.65rem 0;border-bottom:1px solid var(--border)}
+  .insight-list li:last-child{border-bottom:none}
+  .insight-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:0.5rem}
+  .insight-list p{font-size:0.9rem;margin:0;color:var(--ink-mid)}
+
+  /* ─── Priority Stack ─── */
+  .priority-block{margin:1.5rem 0}
+  .priority-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+  .priority-item:last-child{border-bottom:none}
+  .priority-num{font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--green-mid);flex-shrink:0;line-height:1;width:36px}
+  .priority-name{font-weight:600;font-size:0.95rem;color:var(--ink);margin-bottom:0.25rem}
+  .priority-desc{font-size:0.88rem;color:var(--ink-mid);line-height:1.6}
+  .priority-why{font-size:0.82rem;background:var(--green-soft);color:var(--green-dark);padding:0.5rem 0.8rem;border-radius:6px;margin-top:0.6rem;font-style:italic}
+
+  /* ─── Pivot Callout ─── */
+  .pivot-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;position:relative;overflow:hidden}
+  .pivot-box::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--amber)}
+  .pivot-box .before{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .pivot-arrow{font-size:1.5rem;color:var(--ink-muted);margin:0 0.5rem}
+  .pivot-label{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted)}
+  .pivot-text{font-size:0.92rem;color:var(--ink-mid)}
+  .pivot-text strong{color:var(--amber);font-weight:600}
+
+  /* ─── Milestones ─── */
+  .milestones{margin:1.5rem 0}
+  .milestone{display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .milestone:last-child{border-bottom:none}
+  .milestone-num{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--border-strong);flex-shrink:0;line-height:1;width:40px}
+  .milestone-title{font-weight:600;font-size:0.95rem;color:var(--ink);margin-bottom:0.3rem}
+  .milestone-body{font-size:0.88rem;color:var(--ink-mid);line-height:1.65}
+
+  /* ─── Phase Cards ─── */
+  .phases-grid{display:grid;grid-template-columns:repeat: 1fr;gap:2rem;margin:1.5rem 0}
+  @media(max-width:600px){.phases-grid{grid-template-columns:1fr}}
+  .phase-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-top:3px solid var(--green)}
+  .phase-number{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:0.4rem}
+  .phase-title{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem}
+  .phase-desc{font-size:0.87rem;color:var(--ink-mid);line-height:1.65;margin-bottom:0.85rem}
+  .phase-indicators-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.4rem}
+  .phase-indicators{list-style:none;padding:0}
+  .phase-indicators li{font-size:0.82rem;color:var(--ink-mid);padding:0.2rem 0;display:flex;gap:0.5rem;align-items:flex-start}
+  .phase-indicators li::before{content:'·';color:var(--green);font-size:1.1rem;margin-top:-0.15rem;flex-shrink:0}
+
+  /* ─── Outcome ─── */
+  .outcome-banner{background:var(--green-dark);border-radius:12px;padding:3rem 2.5rem;margin:1.5rem 0;color:#fff}
+  .outcome-banner h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:#fff;margin-bottom:0.5rem}
+  .outcome-banner .sub{font-size:0.9rem;color:rgba(255,255,255,0.65);margin-bottom:2rem}
+  .outcome-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.12);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  @media(max-width:540px){.outcome-metrics{grid-template-columns:1fr}}
+  .om-cell{padding:1.5rem 1.25rem;background:rgba(255,255,255,0.06);text-align:center}
+  .om-num{font-family:var(--serif);font-size:2rem;font-weight:600;color:#fff;display:block;line-height:1;margin-bottom:0.3rem}
+  .om-lbl{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+  .outcome-body{font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.7}
+  .outcome-body p{margin-bottom:0.75rem;color:rgba(255,255,255,0.8)}
+  .outcome-body p:last-child{margin-bottom:0}
+
+  /* ─── Key Lesson ─── */
+  .lesson-block{border-top:2px solid var(--green);padding-top:2.5rem;margin-top:3rem}
+  .lesson-quote{font-family:var(--serif);font-size:clamp(1.25rem,2.5vw,1.6rem);font-weight:300;font-style:italic;color:var(--ink);line-height:1.5;margin-bottom:1.25rem}
+  .lesson-body{font-size:0.92rem;color:var(--ink-mid);line-height:1.75}
+  .lesson-body p{margin-bottom:0.75rem}
+
+  /* ─── Footer ─── */
+  footer{background:var(--ink);padding:2.5rem 0;margin-top:5rem}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-name{font-weight:600;color:var(--white);font-size:0.95rem}
+  .footer-role{font-size:0.8rem;color:rgba(255,255,255,0.45)}
+  .footer-note{font-size:0.78rem;color:rgba(255,255,255,0.35);text-align:right}
+
+  /* ─── Utility ─── */
+  .mt-0{margin-top:0}
+  .mb-0{margin-bottom:0}
+  .green{color:var(--green)}
+  .italic{font-style:italic}
+  .small{font-size:0.85rem;color:var(--ink-muted)}
+
+  /* ─── Section Label Strip ─── */
+  .section-label{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem}
+  .section-label-line{flex:1;height:1px;background:var(--border)}
+  .section-label-text{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+
+  /* Account Info Block */
+  .account-info{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:0.85rem 1rem;margin-bottom:1rem;font-size:0.83rem;color:var(--ink-mid);display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem}
+  .account-info span{display:flex;align-items:center;gap:0.35rem}
+  .account-info .dot{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- ─── Hero ─── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Customer Success · Case Study</div>
+    <h1 class="display display-xl hero-title">How I Increased<br>Nomba's Coverage<br><span class="green">from 3% to 40%</span></h1>
+    <p class="hero-sub">Across 7 Pharmacy Branches in 60 Days</p>
+
+    <div class="metrics-row">
+      <div class="metric-cell">
+        <span class="metric-num">3→40%</span>
+        <span class="metric-lbl">Coverage gain</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">7</span>
+        <span class="metric-lbl">Pilot branches</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">60</span>
+        <span class="metric-lbl">Days</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">10hr</span>
+        <span class="metric-lbl">Weekly recon saved</span>
+      </div>
+    </div>
+
+    <div class="byline">
+      <div class="byline-avatar">FA</div>
+      <div>
+        <div class="byline-name">Feranmi Akinleye</div>
+        <div class="byline-role">Customer Success Associate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Main Content ─── -->
+<main>
+<div class="container">
+
+  <!-- Disclaimer -->
+  <div class="section" style="padding-bottom:0">
+    <div class="disclaimer">
+      <div class="disclaimer-icon">📋</div>
+      <p><strong>Simulated exercise:</strong> The customer scenario below is a simulated onboarding exercise designed to demonstrate how I would approach onboarding a multi-branch merchant onto Nomba. The account, stakeholders, onboarding plan, success conditions, and outcomes were developed using a realistic customer scenario based on Nomba's products, operating model, and typical multi-branch merchant challenges.</p>
+    </div>
+  </div>
+
+  <!-- ─── TOGGLE: CONVERSATIONS ─── -->
+  <div class="section" style="padding-bottom:0">
+    <div class="section-label">
+      <span class="section-label-line"></span>
+      <span class="section-label-text">The Conversations</span>
+      <span class="section-label-line"></span>
+    </div>
+    <p class="small" style="text-align:center;margin-bottom:1.25rem">The transcripts below document how the deal was discovered, closed, and handed to CS. Toggle each section to read.</p>
+
+    <div class="conversations-wrapper">
+
+      <!-- Toggle 1: Sales -->
+      <button class="conv-toggle-btn" onclick="toggleConv(this)" aria-expanded="false">
+        <div class="toggle-label">
+          <span class="toggle-tag">Sales</span>
+          <span class="toggle-title">Sales &amp; Discovery Conversations</span>
+        </div>
+        <span class="toggle-arrow">▼</span>
+      </button>
+      <div class="toggle-content" role="region">
+        <div class="toggle-inner">
+
+          <!-- Account Overview -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-sales">Account</span>
+              <h4>HealthPlus Pharmacy</h4>
+            </div>
+            <div class="call-body">
+              <div class="account-info">
+                <span><span class="dot"></span> 18 branches</span>
+                <span><span class="dot"></span> Lagos + Ibadan</span>
+                <span><span class="dot"></span> Growing rapidly</span>
+              </div>
+              <p class="small" style="margin-bottom:0.6rem"><strong>Stakeholders in the sale:</strong></p>
+              <div class="attendees">
+                <span class="attendee-pill">Tunde — Head of Operations (Champion)</span>
+                <span class="attendee-pill">Bisi — Finance Manager (Skeptic)</span>
+                <span class="attendee-pill">Kunle — Managing Director (Economic Buyer)</span>
+              </div>
+              <p class="small" style="margin-bottom:0.4rem"><strong>Not involved (but will matter):</strong></p>
+              <div class="attendees">
+                <span class="attendee-pill missing">IT Team</span>
+                <span class="attendee-pill missing">Branch Managers</span>
+                <span class="attendee-pill missing">Store Supervisors</span>
+                <span class="attendee-pill missing">Cashiers</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discovery Call 1 -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-sales">Discovery #1</span>
+              <h4>First Discovery Call</h4>
+            </div>
+            <div class="call-body">
+              <div class="attendees-label">Attendees</div>
+              <div class="attendees" style="margin-bottom:1rem">
+                <span class="attendee-pill">Nomba AE</span>
+                <span class="attendee-pill">Tunde (Head of Operations)</span>
+              </div>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Walk me through how payments work today.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Depends on the branch.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">What do you mean?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Some branches use Moniepoint. Some still use bank POS. Some have two or three terminals because one network may be down.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">How many branches?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Eighteen.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">And they're all on the same setup?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Not really.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">What's the biggest challenge?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Honestly? Visibility.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Can you explain?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">If my MD asks how much a branch sold yesterday, I can get the answer.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Sounds fine.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Not immediately.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">How long?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Depends who is around.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Hours?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Sometimes.</div></div>
+              </div>
+              <div class="ae-note">
+                <strong>Internal AE Note</strong>
+                <p>Customer says "visibility." Could mean a reporting problem, a reconciliation problem, or a multi-branch management problem. Not clear yet. Need finance stakeholder.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discovery Call 2 -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-sales">Discovery #2</span>
+              <h4>Second Discovery Call</h4>
+            </div>
+            <div class="call-body">
+              <div class="attendees-label">Attendees</div>
+              <div class="attendees" style="margin-bottom:1rem">
+                <span class="attendee-pill">Nomba AE</span>
+                <span class="attendee-pill">Tunde</span>
+                <span class="attendee-pill">Bisi (Finance Manager)</span>
+              </div>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Tunde mentioned visibility challenges. Does that align with what you're seeing?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Partly.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">What's the bigger issue from your side?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Reconciliation.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Tell me more.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Money comes from different places.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Different banks?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Different providers.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">How many?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">I don't know exactly.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Maybe four.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">More than four.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">And settlements all come separately?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Exactly.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">How much time does reconciliation take?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Too much.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Daily?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Yes.</div></div>
+              </div>
+              <div class="key-moment">
+                <strong>Interesting Moment</strong>
+                <div class="exchange" style="margin:0.5rem 0 0">
+                  <span class="spk spk-ae">AE</span>
+                  <div class="dialogue">If reconciliation became easier, would that justify switching providers?</div>
+                </div>
+                <div class="exchange" style="margin:0.4rem 0">
+                  <span class="spk spk-cust">Bisi</span>
+                  <div class="dialogue">Not necessarily. The current providers work.</div>
+                </div>
+              </div>
+              <div class="ae-note">
+                <strong>Internal AE Note</strong>
+                <p>Finance doesn't seem emotionally invested. No obvious pain strong enough to trigger purchase. Need larger business objective.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Executive Meeting -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-sales">Executive</span>
+              <h4>Executive Meeting</h4>
+            </div>
+            <div class="call-body">
+              <div class="attendees-label">Attendees</div>
+              <div class="attendees" style="margin-bottom:1rem">
+                <span class="attendee-pill">Nomba AE</span>
+                <span class="attendee-pill">Tunde</span>
+                <span class="attendee-pill">Bisi</span>
+                <span class="attendee-pill">Kunle — Managing Director</span>
+              </div>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">What prompted you to explore alternatives now?</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">We're expanding.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">How aggressively?</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">A few new branches this year.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">And what breaks if you keep your current setup?</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Nothing breaks.</div></div>
+              </div>
+              <div class="ae-note">
+                <strong>Internal AE Note</strong>
+                <p>Customer doesn't perceive an urgent problem.</p>
+              </div>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">Then why evaluate alternatives?</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Because every new branch becomes harder to manage. More terminals. More accounts. More reports.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">So the issue isn't today's operations.</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">No.</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">It's scaling operations.</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Correct.</div></div>
+              </div>
+              <div class="key-moment">
+                <strong>Strategic Pain Unlocked</strong>
+                <p>The customer is buying future simplicity — not fixing a current crisis. This is the first strategic pain uncovered.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proposal + Negotiation -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-sales">Closing</span>
+              <h4>Proposal, Negotiation &amp; Purchase</h4>
+            </div>
+            <div class="call-body">
+              <p class="small" style="margin-bottom:1rem"><em>Proposal discussion — what does success look like?</em></p>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">If we move forward, what would success look like?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">One system.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Fewer reconciliation headaches.</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Standardisation.</div></div>
+              </div>
+              <hr>
+              <p class="small" style="margin-bottom:1rem"><em>Negotiation — the reframe that closed the deal</em></p>
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">We're already using providers that work. Why should we move?</div></div>
+                <div class="exchange"><span class="spk spk-ae">AE</span><div class="dialogue">You don't have a payment problem. You have a growth problem. Your current setup was built for 8 branches. You're trying to run 18. And soon you'll be running more.</div></div>
+              </div>
+              <div class="key-moment">
+                <strong>The Turn</strong>
+                <p>The conversation shifts from "Why replace our provider?" to "What infrastructure do we need for the next phase of growth?"</p>
+              </div>
+              <hr>
+              <p class="small" style="margin-bottom:0.5rem"><em>Final purchase — HealthPlus buys:</em></p>
+              <ul class="insight-list" style="margin-top:0.5rem">
+                <li><span class="insight-dot"></span><div><p><strong style="color:var(--ink)">Nomba POS Fleet</strong> — ~60–70% branch rollout. Leadership wants to test before full commitment.</p></div></li>
+                <li><span class="insight-dot"></span><div><p><strong style="color:var(--ink)">Nomba Business Account</strong> — Primary reason: centralize collections.</p></div></li>
+                <li><span class="insight-dot"></span><div><p><strong style="color:var(--ink)">Merchant Dashboard / Reporting Access</strong> — A major selling point for Operations and Finance.</p></div></li>
+              </ul>
+            </div>
+          </div>
+
+        </div><!-- /toggle-inner -->
+      </div><!-- /toggle-content -->
+
+      <!-- Toggle 2: CS Kickoff -->
+      <button class="conv-toggle-btn" onclick="toggleConv(this)" aria-expanded="false">
+        <div class="toggle-label">
+          <span class="toggle-tag">CS</span>
+          <span class="toggle-title">Customer Success Kickoff Call</span>
+        </div>
+        <span class="toggle-arrow">▼</span>
+      </button>
+      <div class="toggle-content" role="region">
+        <div class="toggle-inner">
+
+          <!-- Pre-call context -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-cs">Pre-Call</span>
+              <h4>Internal CS Notes — Before the Call</h4>
+            </div>
+            <div class="call-body">
+              <p class="small" style="margin-bottom:0.75rem">Sales notes say:</p>
+              <ul class="insight-list" style="margin-bottom:1rem">
+                <li><span class="insight-dot"></span><p>"Customer wants one system"</p></li>
+                <li><span class="insight-dot"></span><p>"Reduce reconciliation pain"</p></li>
+                <li><span class="insight-dot"></span><p>"Standardize across branches"</p></li>
+                <li><span class="insight-dot"></span><p>"Visibility for MD"</p></li>
+              </ul>
+              <div class="ae-note">
+                <strong>CSM Risk Flag</strong>
+                <p>Details are fuzzy. No confirmed rollout plan. No clarity on current POS mix per branch. No technical architecture discussion. No integration scope defined.</p>
+                <p>Risk: expectations are higher than implementation clarity.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kickoff Transcript -->
+          <div class="call-block">
+            <div class="call-header">
+              <span class="call-badge badge-cs">Kickoff</span>
+              <h4>Kickoff Call — Full Transcript</h4>
+            </div>
+            <div class="call-body">
+              <div class="attendees-label">Present</div>
+              <div class="attendees" style="margin-bottom:0.5rem">
+                <span class="attendee-pill">Feranmi (CSM — Nomba)</span>
+                <span class="attendee-pill">Tunde (Head of Operations)</span>
+                <span class="attendee-pill">Bisi (Finance Manager)</span>
+                <span class="attendee-pill">Kunle (MD — joined late, left early)</span>
+              </div>
+              <div class="attendees-label">Missing</div>
+              <div class="attendees" style="margin-bottom:1rem">
+                <span class="attendee-pill missing">IT Team</span>
+                <span class="attendee-pill missing">Branch Managers</span>
+                <span class="attendee-pill missing">Cashier / End-User representation</span>
+              </div>
+
+              <div class="transcript">
+                <p class="small italic" style="margin-bottom:0.75rem">Opening</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">Thanks everyone for joining. The goal today is simple — align on what success looks like and how we'll implement Nomba across your branches. Maybe we start with current state just to confirm what we captured.</div></div>
+
+                <p class="small italic" style="margin:1rem 0 0.5rem">Current State Validation</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">Tunde, from sales notes — 18 branches, mixed payment providers?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Yes. Mostly correct. Though I think it's more like 3 main providers now, not 4.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">Depends how you count it.</div></div>
+              </div>
+
+              <div class="ae-note">
+                <strong>CSM Observation</strong>
+                <p>Small tension — no one agrees on baseline data. "That already tells me something — visibility is still fragmented."</p>
+              </div>
+
+              <div class="transcript">
+                <p class="small italic" style="margin-bottom:0.75rem">First Misalignment</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">So for rollout, are we thinking full migration or phased?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">We assumed full migration.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">No, we didn't agree to that. We said we would "start with a few branches."</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">But the MD said standardization.</div></div>
+              </div>
+
+              <div class="key-moment">
+                <strong>Feranmi Reframes</strong>
+                <p>Three possible rollout approaches named explicitly: (1) Full rollout — all branches switch together. (2) Phased rollout — pilot then expand. (3) Hybrid — high-volume branches first. "From what I'm hearing, you're not fully aligned internally yet."</p>
+              </div>
+
+              <div class="transcript">
+                <p class="small italic" style="margin-bottom:0.75rem">MD Joins (2 minutes)</p>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Sorry I'm late. I have 2 minutes. What's the plan?</div></div>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">We're aligning rollout structure. Currently options are phased or full migration.</div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">We don't want chaos. I don't want each branch doing different things.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">But switching everything at once may disrupt reconciliation.</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">But that's exactly why we bought this.</div></div>
+              </div>
+
+              <div class="ae-note">
+                <strong>Silent Conflict Revealed</strong>
+                <p>Different interpretations of "why Nomba was bought" surface clearly. MD wants standardisation. Bisi wants stability. Tunde wants speed and control.</p>
+              </div>
+
+              <div class="transcript">
+                <p class="small italic" style="margin-bottom:0.75rem">Feranmi Summarises the Room</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue"><p>Let me summarise what I'm hearing:</p><p>· MD priority: standardization across all branches</p><p>· Finance priority: stability and no disruption</p><p>· Ops priority: faster visibility and control</p><p>These are all valid — but they naturally conflict in rollout speed.</p></div></div>
+
+                <p class="small italic" style="margin:1rem 0 0.5rem">Missing Detail #1</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">Do we have an inventory of devices per branch and current POS usage?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Not fully. We can get that from branch managers.</div></div>
+
+                <p class="small italic" style="margin:1rem 0 0.5rem">Missing Stakeholder Gap</p>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">Who actually trains cashiers and handles POS day-to-day?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Tunde</span><div class="dialogue">Branch supervisors.</div></div>
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue">Are they involved in this rollout plan?</div></div>
+                <div class="exchange"><span class="spk spk-cust">Bisi</span><div class="dialogue">No.</div></div>
+              </div>
+
+              <div class="key-moment">
+                <strong>CSM Flags the Risk</strong>
+                <p>"Just flagging — they will be the ones experiencing most of the change. If they are not aligned early, we usually see: transaction delays, rejection of new system, fallback to old POS devices."</p>
+              </div>
+
+              <div class="transcript">
+                <div class="exchange"><span class="spk spk-csm">Feranmi</span><div class="dialogue"><p>I think the real constraint here is not technical. It's operational coordination across branches. Because right now:</p><p>· We don't have full branch-level mapping</p><p>· We don't have confirmed device inventory</p><p>· We don't have a cashier onboarding plan</p><p>· We don't have an agreed rollout method</p><p>So before implementation, we need to close these gaps.</p></div></div>
+                <div class="exchange"><span class="spk spk-md">Kunle</span><div class="dialogue">Just make sure this doesn't become complicated. We just want one system that works everywhere.</div></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /toggle-inner -->
+      </div><!-- /toggle-content -->
+
+    </div><!-- /conversations-wrapper -->
+  </div>
+
+  <!-- ─── Customer Snapshot ─── -->
+  <section class="section">
+    <div class="section-label">
+      <span class="section-label-line"></span>
+      <span class="section-label-text">Understanding the Customer</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2 class="section-heading">Customer Snapshot</h2>
+    <div class="stakeholder-grid">
+      <div class="stakeholder-card">
+        <div class="stakeholder-name">Kunle</div>
+        <div class="stakeholder-title">Managing Director</div>
+        <div class="stakeholder-obj-label">Primary Objective</div>
+        <div class="stakeholder-obj">Standardisation and scalability. No chaos. One system that works everywhere.</div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="stakeholder-name">Tunde</div>
+        <div class="stakeholder-title">Head of Operations</div>
+        <div class="stakeholder-obj-label">Primary Objective</div>
+        <div class="stakeholder-obj">Branch visibility and operational control. Real-time oversight across locations.</div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="stakeholder-name">Bisi</div>
+        <div class="stakeholder-title">Finance Manager</div>
+        <div class="stakeholder-obj-label">Primary Objective</div>
+        <div class="stakeholder-obj">Reliable reconciliation and settlement oversight. Zero disruption during migration.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What Discovery Revealed ─── -->
+  <section class="section">
+    <h2 class="section-heading">What Discovery Revealed</h2>
+    <p>HealthPlus was not actively seeking a new payment provider because their existing providers were failing. Most stakeholders agreed the current setup worked. The challenge was what would happen as the business continued to grow.</p>
+    <ul class="insight-list">
+      <li><span class="insight-dot"></span><p>Different branches used different payment providers</p></li>
+      <li><span class="insight-dot"></span><p>Multiple POS terminals existed within individual branches</p></li>
+      <li><span class="insight-dot"></span><p>Settlement information came from multiple sources simultaneously</p></li>
+      <li><span class="insight-dot"></span><p>Reporting processes varied by location — no consistent standard</p></li>
+      <li><span class="insight-dot"></span><p>Visibility degraded with each new branch added to the network</p></li>
+    </ul>
+    <div class="key-moment" style="margin-top:1.25rem">
+      <strong>The Real Problem</strong>
+      <p>What initially appeared to be a payment acceptance problem was actually an operational scaling problem. In the MD's own words: <em>"Every new branch becomes harder to manage."</em></p>
+    </div>
+  </section>
+
+  <!-- ─── Stakeholder Alignment ─── -->
+  <section class="section">
+    <h2 class="section-heading">Stakeholder Alignment: Why Order Matters</h2>
+    <p>Although everyone approved the purchase, each stakeholder defined success differently. To create a working onboarding plan, I translated these competing priorities into a sequenced framework.</p>
+
+    <div class="priority-block">
+      <div class="priority-item">
+        <div class="priority-num">1</div>
+        <div>
+          <div class="priority-name">Finance (Bisi) — Reconciliation + Trust</div>
+          <div class="priority-desc">Even though she sounds like a skeptic, she is actually the risk gatekeeper. If she is uncomfortable, rollout slows down, branches resist switching, and Nomba gets blamed for breaking finance flow. If she is comfortable, she quietly stabilises the rollout from inside.</div>
+          <div class="priority-why">Finance pain is critical for survival of rollout.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">2</div>
+        <div>
+          <div class="priority-name">Operations (Tunde) — Control + Visibility</div>
+          <div class="priority-desc">Once Finance is safe, shift focus to Ops. His pain is fragmented branch visibility, inconsistent reporting, and inability to see performance in real time. Ops pain is the engine of expansion and adoption once the foundation is stable.</div>
+          <div class="priority-why">Ops pain is powerful for expansion — but not before Finance is settled.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">3</div>
+        <div>
+          <div class="priority-name">MD (Kunle) — Signals + Confidence</div>
+          <div class="priority-desc">He is a vision buyer and a "no chaos" protector. I don't try to manage his pain directly. I feed him simple progress updates, confidence signals, and proof of control across branches.</div>
+          <div class="priority-why">A rollback risk if things feel unstable — handle with consistent, calm updates.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-moment">
+      <strong>Shared Onboarding Objective</strong>
+      <p><em>"Enable the Finance team to complete daily reconciliation using Nomba settlement records and transaction history, without manually assembling reports from multiple providers."</em></p>
+    </div>
+  </section>
+
+  <!-- ─── Pivot ─── -->
+  <section class="section">
+    <h2 class="section-heading">When the Original Plan Broke</h2>
+    <p>My original assumption was straightforward. Reality was different.</p>
+    <div class="pivot-box">
+      <div class="before">
+        <span style="font-size:0.85rem;color:var(--ink-muted);font-weight:500">Original Plan</span>
+        <span class="pivot-arrow">→</span>
+        <span style="font-size:0.85rem;color:var(--ink-muted)">Deploy Nomba → Activate Branches → Train Users → Adoption</span>
+      </div>
+      <p class="pivot-text">During kickoff conversations with Finance and Operations, it became clear the challenge was <strong>far more behavioural and operational than technical</strong>. No complete inventory of branch devices. No agreed rollout strategy. Limited involvement from branch managers. No cashier onboarding plan. No shared migration expectations across stakeholders.</p>
+    </div>
+
+    <div class="pivot-box" style="margin-top:1rem">
+      <div class="before">
+        <span style="font-size:0.85rem;color:var(--ink-muted);font-weight:500">Strategic Adjustment</span>
+        <span class="pivot-arrow">→</span>
+        <span style="font-size:0.85rem;color:var(--green);font-weight:500">Start where the pain was most concentrated</span>
+      </div>
+      <p class="pivot-text">Instead of pursuing full deployment first, I worked with Operations to identify the <strong>7 branches creating the most reconciliation friction</strong>. We started there. This reduced rollout risk and made value visible faster where it mattered most.</p>
+    </div>
+  </section>
+
+  <!-- ─── Defining Success ─── -->
+  <section class="section">
+    <h2 class="section-heading">Defining Success: 5 Milestones</h2>
+    <p>Before creating an onboarding plan, I identified five milestones that would determine whether HealthPlus could realistically move toward Nomba-led reconciliation.</p>
+    <div class="milestones">
+      <div class="milestone">
+        <div class="milestone-num">01</div>
+        <div>
+          <div class="milestone-title">Nomba captures sufficient payment activity</div>
+          <div class="milestone-body">If Finance still needed to pull material payment data from other providers every day, Nomba could never become the primary reconciliation source. Coverage had to come before adoption.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-num">02</div>
+        <div>
+          <div class="milestone-title">Transactions can be attributed to branches</div>
+          <div class="milestone-body">Even if payment data existed inside Nomba, Finance could not reconcile branch performance unless transactions and settlements could be mapped cleanly to individual branches. Without branch attribution, the reconciliation workflow would break immediately.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-num">03</div>
+        <div>
+          <div class="milestone-title">Finance begins reconciliation inside Nomba</div>
+          <div class="milestone-body">The challenge wasn't getting Bisi to log in. The challenge was getting the team to perform reconciliation work inside Nomba instead of inside spreadsheets and provider portals.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-num">04</div>
+        <div>
+          <div class="milestone-title">Investigations start inside Nomba when discrepancies occur</div>
+          <div class="milestone-body">Adoption is easy when everything works. Trust is tested when something goes wrong. If every discrepancy caused Finance to immediately leave Nomba and contact providers directly, long-term adoption would never happen.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-num">05</div>
+        <div>
+          <div class="milestone-title">Branch behaviour supports platform adoption</div>
+          <div class="milestone-body">Operational adoption required branch teams to consistently route payment activity through Nomba-supported channels. Cashier behaviour was the execution layer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Phases ─── -->
+  <section class="section">
+    <div class="section-label">
+      <span class="section-label-line"></span>
+      <span class="section-label-text">Execution</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2 class="section-heading">The Four-Phase Rollout</h2>
+    <div class="phases-grid">
+
+     <div class="phase-card">
+        <div class="phase-number">Phase 1</div>
+        <div class="phase-title">Establish Coverage & Viability</div>
+        <div class="phase-desc">
+          <p>The first challenge was ensuring Nomba was receiving enough payment activity to become useful for reconciliation. For the agreed branches, we activated payment channels where operationally feasible and monitored incoming activity.</p>
+          <p style="margin-top:0.5rem">I deployed Nomba's Dynamic Virtual Accounts and trained cashiers to select the "Transfer" option directly on the terminal, which displays a unique, trackable bank account for that specific transaction. This made bank transfer volume flow into the dashboard instantly.</p>
+          <p style="margin-top:0.5rem">I also deployed a role-based enablement program:</p>
+          <ul class="phase-indicators" style="margin-top:0.3rem">
+            <li><strong>Cashiers:</strong> Interact only with the physical terminal for payment acceptance.</li>
+            <li><strong>Branch Managers:</strong> "View Only" access to their specific branch sub-account transactions.</li>
+            <li><strong>Finance (Bisi):</strong> Retained admin access to configure payouts and view total network liquidity.</li>
+            <li><strong>Operations (Tunde):</strong> Onboarded with restricted profiles to monitor branch performance.</li>
+          </ul>
+          <p style="margin-top:0.5rem">The objective was not simply feature education; it was ensuring each stakeholder understood how Nomba fit into their existing workflow.</p>
+        </div>
+        <div class="phase-indicators-label">Key indicators monitored</div>
+        <ul class="phase-indicators">
+          <li>Transaction volume flowing through Nomba</li>
+          <li>Settlement activity and consistent settlement generation</li>
+          <li>Branch-level transaction visibility</li>
+          <li>Branch attribution sufficient to support reconciliation</li>
+        </ul>
+        <div class="key-moment" style="margin-top:1rem; padding: 0.75rem;">
+          <p class="small"><strong>Focus: Viability over Adoption</strong><br>
+          "At this stage, I wasn't focused on adoption. I was focused on viability. Could Nomba realistically become part of the reconciliation process? The data suggested the answer was yes."</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-number">Phase 2</div>
+        <div class="phase-title">Validate Reconciliation Usability</div>
+        <div class="phase-desc">
+          <p>Once sufficient transaction activity became visible, the next challenge was confidence. Working with Finance, I focused on validating whether Nomba's transaction and settlement records could support reconciliation without the usual manual data aggregation from multiple providers. The core question was: <em>"Could Finance actually use this information?"</em></p>
+          <p style="margin-top:0.5rem">I created 7 distinct Nomba Sub-Accounts (one for each pilot branch) nested under the main HealthPlus Parent Account. By using the Terminal Assignment feature to link specific POS terminals to their respective branch sub-accounts, Bisi’s team could see real-time, isolated transaction logs per branch without manually sorting spreadsheets.</p>
+        </div>
+        <div class="phase-indicators-label">Key indicators monitored</div>
+        <ul class="phase-indicators">
+          <li>Settlement review behavior during reconciliation periods</li>
+          <li>Reporting usage and branch-level transaction reviews</li>
+          <li>Reduced reliance on externally assembled payment reports</li>
+          <li>Believability-weighted feedback from the Finance team</li>
+        </ul>
+        <div class="key-moment" style="margin-top:1rem; padding: 0.75rem;">
+          <p class="small"><strong>The Trust Gap</strong><br>
+          "This phase revealed a critical insight: The primary obstacle was not data availability—it was trust. Finance teams change behavior only when they believe the new workflow is fundamentally dependable."</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-number">Phase 3</div>
+        <div class="phase-title">Drive Workflow Adoption</div>
+        <div class="phase-desc">
+          <p>With visibility improving, the next challenge was shifting long-standing behaviors. The Finance team had spent years relying on provider portals and spreadsheet-based reconciliation; it was unrealistic to expect these habits to disappear overnight. Instead, I focused on making Nomba the primary starting point for their daily workflow.</p>
+          <p style="margin-top:0.5rem">I configured Custom Auto-Settlement rules and set up sub-account "sweeps" to automatically move funds into HealthPlus's corporate bank accounts at specific daily intervals. These were supported by instant webhook notifications and downloadable reports, transforming settlement tracking from a manual chore into an automated validation process.</p>
+        </div>
+        <div class="phase-indicators-label">Key indicators monitored</div>
+        <ul class="phase-indicators">
+          <li>Regular settlement review activity within the dashboard</li>
+          <li>Engagement with reporting tools during reconciliation windows</li>
+          <li>Repeat usage patterns across the 7 pilot branches</li>
+          <li>Reduced dependence on alternative reconciliation sources</li>
+        </ul>
+        <div class="key-moment" style="margin-top:1rem; padding: 0.75rem;">
+          <p class="small"><strong>Habit over Training</strong><br>
+          "Adoption increased gradually through repeated successful experiences with the platform, rather than through a single training session."</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-number">Phase 4</div>
+        <div class="phase-title">Validate Trust During Exceptions</div>
+        <div class="phase-desc">The strongest test of adoption occurred when reconciliation issues surfaced. I focused specifically on where investigations began. Was Nomba used before provider portals? Were settlement records checked before escalation? Over time, investigation behaviour increasingly shifted toward Nomba as the first step — a reliable trust signal.</div>
+        <div class="phase-indicators-label">Key indicators monitored</div>
+        <ul class="phase-indicators">
+          <li>Transaction history reviewed first on discrepancies</li>
+          <li>Settlement records checked before external escalation</li>
+          <li>Support engaged through Nomba before alternative routes</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Outcome ─── -->
+  <section class="section">
+    <div class="section-label">
+      <span class="section-label-line"></span>
+      <span class="section-label-text">Results</span>
+      <span class="section-label-line"></span>
+    </div>
+    <div class="outcome-banner">
+      <h3>Outcome: 60 Days</h3>
+      <p class="sub">Across 7 pilot branches — HealthPlus Pharmacy</p>
+      <div class="outcome-metrics">
+        <div class="om-cell">
+          <span class="om-num">3→40%</span>
+          <span class="om-lbl">Payment coverage</span>
+        </div>
+        <div class="om-cell">
+          <span class="om-num">10hrs</span>
+          <span class="om-lbl">Weekly recon saved</span>
+        </div>
+        <div class="om-cell">
+          <span class="om-num">7</span>
+          <span class="om-lbl">Branches fully adopted</span>
+        </div>
+      </div>
+      <div class="outcome-body">
+        <p>Across the seven pilot branches, payment activity visible through Nomba increased from approximately 3% of branch payment volume to 40%. This significantly increased Finance's visibility into transactions and settlements through a centralised platform and reduced the need to manually combine payment information from multiple external sources.</p>
+        <p>The Finance team reduced reconciliation effort by approximately 10 hours per week, creating additional capacity for higher-value financial activities.</p>
+        <p>Most meaningfully: discrepancy investigation behaviour shifted. While investigations initially relied on provider portals and spreadsheet trackers, the team increasingly began with Nomba transaction history and settlement records. Nomba had become a trusted operational input — not just a deployed tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Key Lesson ─── -->
+  <section class="section-last">
+    <div class="lesson-block">
+      <h3 class="sub-heading">Key Lesson</h3>
+      <div class="lesson-quote">"Customers rarely adopt products. They adopt new ways of operating."</div>
+      <div class="lesson-body">
+        <p>This exercise fundamentally changed how I think about onboarding. I started by viewing it as a deployment exercise. I finished viewing it as a workflow adoption exercise.</p>
+        <p>The most important work was not activating payment channels, creating accounts, or conducting training sessions. The most important work was helping stakeholders build enough confidence in a new workflow to make it part of their daily operations.</p>
+        <p>That is the mindset I would bring into a Customer Success role at Nomba.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+</main>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">Feranmi Akinleye</div>
+        <div class="footer-role">Customer Success Associate · Lagos, Nigeria</div>
+      </div>
+      <div class="footer-note">Portfolio Case Study · Simulated Exercise<br>Nomba Merchant Onboarding</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleConv(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('active');
+    if (isOpen) {
+      content.style.height = content.scrollHeight + 'px';
+      requestAnimationFrame(function() {
+        content.style.height = '0';
+      });
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+      content.style.height = content.scrollHeight + 'px';
+      content.addEventListener('transitionend', function once() {
+        content.style.height = 'auto';
+        content.removeEventListener('transitionend', once);
+      });
+    }
+  }
+</script>
+</body>
+</html>
